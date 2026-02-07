@@ -1,1 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veux-tu être ma Valentine ? 💕</title>
 
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      margin: 0.4em 0 0.8em;
+      color: #e91e63;
+      text-shadow: 0 2px 10px rgba(233, 30, 99, 0.3);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2.5rem 3rem;
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      max-width: 90%;
+      backdrop-filter: blur(8px);
+    }
+
+    .buttons {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-size: 1.8rem;
+      padding: 1rem 3.2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: bold;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    #oui {
+      background: #ff4081;
+      color: white;
+    }
+
+    #oui:hover {
+      transform: scale(1.15);
+      background: #f50057;
+      box-shadow: 0 12px 30px rgba(245, 0, 87, 0.4);
+    }
+
+    #non {
+      background: #78909c;
+      color: white;
+    }
+
+    #non:hover {
+      transform: scale(1.08);
+      background: #607d8b;
+    }
+
+    .message {
+      font-size: 2.1rem;
+      margin: 1.5rem 0;
+      min-height: 3.2rem;
+      color: #c2185b;
+      font-weight: 600;
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    .heart {
+      color: #ff1744;
+      font-size: 1.4em;
+      animation: beat 0.8s infinite alternate;
+    }
+
+    @keyframes beat {
+      to {
+        transform: scale(1.25);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Hey toi... 💕</h1>
+
+    <div class="message" id="message">
+      Veux-tu être ma Valentine <span class="heart">❤️</span><br />
+      et devenir ma petite copine ?
+    </div>
+
+    <div class="buttons">
+      <button id="oui">OUI !! 🥰</button>
+      <button id="non">Non</button>
+    </div>
+  </div>
+
+  <script>
+    const ouiBtn = document.getElementById("oui");
+    const nonBtn = document.getElementById("non");
+    const message = document.getElementById("message");
+
+    ouiBtn.addEventListener("click", () => {
+      message.innerHTML = "TROP CONTENT 😍❤️<br>Maintenant t'es coincée avec moi !";
+      message.style.color = "#d500f9";
+      ouiBtn.style.display = "none";
+      nonBtn.style.display = "none";
+
+      // Petits cœurs qui explosent (optionnel mais mignon)
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.textContent = "❤️";
+          heart.style.position = "fixed";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.top = Math.random() * 100 + "vh";
+          heart.style.fontSize = Math.random() * 3 + 1.5 + "rem";
+          heart.style.pointerEvents = "none";
+          heart.style.zIndex = "9999";
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 120);
+      }
+    });
+
+    nonBtn.addEventListener("click", () => {
+      // Déplace le bouton "Non" aléatoirement quand on essaie de cliquer dessus
+      const x = Math.random() * 80 - 40;
+      const y = Math.random() * 80 - 40;
+      nonBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      // Change le texte pour embêter gentiment
+      const phrases = [
+        "T'es sûre ? 😳",
+        "Réfléchis encore…",
+        "Allez stp 🥺",
+        "Tu me brises le cœur là…",
+        "Essaie encore pour voir 👀",
+        "Le bouton Oui est mieux je te jure",
+        "Je suis triste maintenant…",
+        "Dernière chance ? 💔",
+      ];
+
+      message.textContent =
+        phrases[Math.floor(Math.random() * phrases.length)];
+    });
+  </script>
+</body>
+</html>
