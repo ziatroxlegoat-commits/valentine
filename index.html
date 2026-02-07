@@ -86,13 +86,8 @@
     }
 
     @keyframes float {
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-12px);
-      }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
     }
 
     .heart {
@@ -102,20 +97,17 @@
     }
 
     @keyframes beat {
-      to {
-        transform: scale(1.25);
-      }
+      to { transform: scale(1.25); }
     }
   </style>
 </head>
 
 <body>
   <div class="container">
-    <h1>Hey toi... 💕</h1>
+    <h1>Hey💕</h1>
 
     <div class="message" id="message">
       Veux-tu être ma Valentine <span class="heart">❤️</span><br />
-      et devenir ma petite copine ?
     </div>
 
     <div class="buttons">
@@ -135,7 +127,6 @@
       ouiBtn.style.display = "none";
       nonBtn.style.display = "none";
 
-      // Petits cœurs qui explosent (optionnel mais mignon)
       for (let i = 0; i < 18; i++) {
         setTimeout(() => {
           const heart = document.createElement("div");
@@ -154,20 +145,17 @@
     });
 
     nonBtn.addEventListener("click", () => {
-      // Déplace le bouton "Non" aléatoirement quand on essaie de cliquer dessus
       const x = Math.random() * 80 - 40;
       const y = Math.random() * 80 - 40;
       nonBtn.style.transform = `translate(${x}px, ${y}px)`;
 
-      // Change le texte pour embêter gentiment
       const phrases = [
-        "T'es sûre ? 😳",
+        "T'es sûre ? ",
         "Réfléchis encore…",
-        "Allez stp 🥺",
+        "Allez stp ",
         "Tu me brises le cœur là…",
         "Essaie encore pour voir 👀",
         "Le bouton Oui est mieux je te jure",
-        "Je suis triste maintenant…",
         "Dernière chance ? 💔",
       ];
 
